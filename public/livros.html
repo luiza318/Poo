@@ -22,7 +22,7 @@
       <tr>
         <th>ID</th>
         <th>Título</th>
-        <th>Edição</th>
+        <th>Editora</th>
         <th>Ano</th>
         <th>ID Categoria</th>
       </tr>
@@ -33,7 +33,7 @@
   <script>
     function carregarLivros() {
       $.get('/api/livros', function(data) {
-        const linhas = data.map(l => `<tr><td>${l.id}</td><td>${l.titulo}</td><td>${l.edicao}</td><td>${l.anoPublicacao}</td><td>${l.idCategoria}</td></tr>`);
+        const linhas = data.map(l => `<tr><td>${l.id}</td><td>${l.titulo}</td><td>${l.editora}</td><td>${l.anoPubli}</td><td>${l.idCategoria}</td></tr>`);
         $('#livro-table tbody').html(linhas.join(''));
       });
     }
@@ -42,8 +42,8 @@
       event.preventDefault();
       $.post('/api/livros', {
         titulo: $('#titulo').val(),
-        edicao: $('#edicao').val(),
-        anoPublicacao: Number($('#anoPublicacao').val()),
+        editora: $('#edicao').val(),
+        anoPubli: Number($('#anoPublicacao').val()),
         idCategoria: Number($('#idCategoria').val())
       }).done(() => {
         this.reset();

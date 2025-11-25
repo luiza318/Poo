@@ -29,7 +29,7 @@
   <script>
     function carregarAutores() {
       $.get('/api/autores', function(data) {
-        const linhas = data.map(a => `<tr><td>${a.id}</td><td>${a.nome}</td><td>${a.nacionalidade}</td></tr>`);
+        const linhas = data.map(a => `<tr><td>${a.id}</td><td>${a.nomeAutor}</td><td>${a.nacionalidade}</td></tr>`);
         $('#autor-table tbody').html(linhas.join(''));
       });
     }
