@@ -12,19 +12,19 @@
   <form id="emprestimo-form">
     <input type="number" id="idExemplar" placeholder="ID do exemplar" required>
     <input type="number" id="idUsuario" placeholder="ID do usuário" required>
+     <input type="date" id="dataEmprestimo" placeholder="Data do empréstimo" required> 
     <input type="date" id="dataDevolucao" placeholder="Devolução prevista" required>
     <button type="submit">Registrar</button>
   </form>
 
+
   <table class="table" id="emprestimo-table">
     <thead>
       <tr>
-        <th>ID</th>
         <th>ID Exemplar</th>
         <th>ID Usuário</th>
         <th>Data Empréstimo</th>
         <th>Data Devolução</th>
-        <th>Data Devolvido</th>
         <th>Ação</th>
       </tr>
     </thead>
@@ -36,13 +36,11 @@
       $.get('/api/emprestimos', function(data) {
         const linhas = data.map(e => `
           <tr>
-            <td>${e.id}</td>
-            <td>${e.idExemplar}</td>
+            <td>${e.idExemplar}</td>                                                                     
             <td>${e.idUsuario}</td>
             <td>${e.dataEmprestimo}</td>
             <td>${e.dataDevolucao}</td>
-            <td>${e.dataDevolvido || '-'}</td>
-            <td>${e.dataDevolvido ? 'Concluído' : `<button data-id="${e.id}" class="btn-devolver">Devolver</button>`}</td>
+            <td>${e.dataDevolucao ? 'Concluído' : `<button data-id="${e.id}" class="btn-devolver">Devolver</button>`}</td>
           </tr>`);
         $('#emprestimo-table tbody').html(linhas.join(''));
       });
@@ -53,6 +51,7 @@
       $.post('/api/emprestimos', {
         idExemplar: Number($('#idExemplar').val()),
         idUsuario: Number($('#idUsuario').val()),
+        dataEmprestimo: $('#dataEmprestimo').val(),
         dataDevolucao: $('#dataDevolucao').val()
       }).done(() => {
         this.reset();

@@ -37,7 +37,7 @@
     $('#autor-form').on('submit', function(event) {
       event.preventDefault();
       $.post('/api/autores', {
-        nome: $('#nome').val(),
+        nomeAutor: $('#nome').val(),
         nacionalidade: $('#nacionalidade').val(),
       }).done(() => {
         this.reset();

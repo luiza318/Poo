@@ -3,7 +3,7 @@ const BaseModel = require('./BaseModel');
 class Autor extends BaseModel {
   constructor({ id, nomeAutor, nacionalidade }) {
     super(id);
-    this.nome = nomeAutor;
+    this.nomeAutor = nomeAutor;
     this.nacionalidade = nacionalidade;
   }
 }
