@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <title>Login</title>
+ <link rel="stylesheet" href="styles.css">
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+ <a href="index.html">Voltar</a>
+ <h1>Login</h1>
+ <form id="login-form">
+ <input type="email" id="email" placeholder="Seu email" required>
+ <button type="submit">Entrar</button>
+ </form>
+ <script>
+ $('#login-form').on('submit', function(event) {
+ event.preventDefault();
+ $.post('/api/login', { email: $('#email').val() })
+ .done(res => {
+ alert('Login efetuado!');
+ localStorage.setItem('token', res.token);
+ window.location.href = '/';
+ })
+ .fail(err => alert(err.responseJSON.error));
+ });
+ </script>
+</body>
+</html>

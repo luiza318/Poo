@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuários</title>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <h1>Usuários (rota protegida)</h1>
+
+  <div id="usuarios"></div>
+
+  <script>
+    // Envia o token em todas as requisições
+    $.ajaxSetup({
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('token')
+      }
+    });
+
+    // Carregar usuários
+    $.ajax({
+      url: '/api/usuarios',
+      method: 'GET'
+    })
+    .done(function (data) {
+      let html = '';
+
+      data.forEach(u => {
+        html += `
+          <p>
+            ${u.idusuario} - 
+            ${u.nome} - 
+            ${u.email} - 
+            ${u.tipoUser}
+          </p>
+        `;
+      });
+
+      $('#usuarios').html(html);
+    })
+    .fail(function (err) {
+      alert('Erro ao acessar usuários. Você está logada?');
+      console.error(err);
+    });
+  </script>
+
+</body>
+</html>

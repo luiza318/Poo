@@ -3,6 +3,9 @@ const CrudController = require('../controllers/CrudController');
 const EmprestimoController = require('../controllers/EmprestimoController');
 const LivroAutorController = require('../controllers/LivroAutorController');
 const db = require('../database/MySqlDatabase');
+const auth = require('../middleware/auth'); 
+
+
 
 const router = express.Router();
 
@@ -38,5 +41,8 @@ router.delete('/emprestimos/:id', emprestimoController.delete);
 router.get('/livros-autores', livroAutorController.list);
 router.post('/livros-autores', livroAutorController.create);
 router.delete('/livros-autores', livroAutorController.delete);
+
+const AuthController = require('../controllers/AuthController');
+router.post('/login', AuthController.login);
 
 module.exports = router;
